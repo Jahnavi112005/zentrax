@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-slate-900 antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(182, 141, 86, 0.14), transparent 24%),
+      radial-gradient(circle at top right, rgba(15, 118, 110, 0.08), transparent 22%),
+      linear-gradient(180deg, #fffaf1 0%, #f9f1e3 54%, #f4e7d0 100%);
+  }
+
+  * {
+    scrollbar-color: #14b8a6 #0f172a;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-glass;
+  }
+
+  .public-card {
+    @apply rounded-[28px] border border-[#e8d7ba] bg-white shadow-[0_18px_50px_rgba(96,72,34,0.08)] transition duration-300;
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .primary-btn {
+    @apply inline-flex items-center justify-center rounded-full bg-[#0f766e] px-5 py-3 font-semibold text-white transition hover:scale-[1.02];
+  }
+
+  .secondary-btn {
+    @apply inline-flex items-center justify-center rounded-full border border-[#0f766e] px-5 py-3 font-semibold text-[#0f766e] transition hover:bg-[#0f766e] hover:text-white;
+  }
+
+  .premium-outline {
+    @apply border border-white/15 bg-white/10 backdrop-blur-md;
+  }
+
+  .gold-label {
+    @apply text-xs font-semibold uppercase tracking-[0.32em] text-[#b0833f];
+  }
+
+  .soft-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-[#d9bf8b] to-transparent;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.intro-progress-circle {
+  stroke-dasharray: 515;
+  stroke-dashoffset: 515;
+  animation: intro-circle-complete 2.1s ease-out forwards;
+}
+
+@keyframes intro-circle-complete {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
